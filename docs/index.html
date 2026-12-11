@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh"><head>
+<html lang="zh">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="60">
 <script>
 /* 主题:light(默认)/ dark / system,存在 localStorage 'vr-theme',整个网站共用 */
 (function () {
@@ -25,24 +25,569 @@
   window.addEventListener('storage', function (e) { if (e.key === KEY) { pref = e.newValue || 'light'; changed(); } });
 })();
 </script>
-<title>爆款雷达 · 还在加载</title>
+<title>Team-1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light;--bg:#f5f6fa;--text:#151b26;--muted:#586276;--faint:#8a93a4;--ring:#dfe3ea}
-  :root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d13;--text:#e8e8ea;--muted:#9a9aa2;--faint:#6e6e78;--ring:#2a2f3a}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:var(--bg);color:var(--text);text-align:center;padding:24px;
-       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .spin{width:34px;height:34px;margin:0 auto 26px;border:3px solid var(--ring);
-        border-top-color:#ff785a;border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  h1{font-size:23px;margin:0 0 14px;font-weight:600}
-  p{margin:8px 0;color:var(--muted);font-size:15px;line-height:1.75}
-  .hint{margin-top:30px;font-size:13.5px;color:var(--faint)}
-  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-</style></head><body><div>
-  <div class="spin"></div>
-  <h1>你的页面还在加载中,请稍等</h1>
-  <p>第一次大约需要 20-60 分钟。</p>
-  <p>这一页会自己刷新,你可以先去忙别的。</p>
-  <p class="hint">等很久都没变?回到安装 SOP 第 7 步,<br>到仓库的 Actions 看 Sync Content 有没有跑完。</p>
-</div></body></html>
+  :root {
+    color-scheme: light;
+    --bg: #f5f6fa; --card: #ffffff; --card-hi: #f2f4f8; --border: #e1e5ed; --border-hi: #c8d0dd;
+    --text: #151b26; --muted: #586276; --faint: #8a93a4; --accent: #2563eb; --green: #11905a;
+    --orange: #c2690b; --pink: #d6336c; --red: #d92d2d; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #e0561f;
+    --header-bg: rgba(245,246,250,.88); --inset: #f5f6fa; --embed: #eceff5;
+    --shim-a: #eceff5; --shim-b: #f8f9fc; --scroll: #c8d0dd; --scroll-hi: #a9b3c3; --ghost: #b3bccb;
+    --cnt-bg: rgba(21,27,38,.06); --shadow: rgba(30,40,60,.13); --overlay: rgba(245,246,250,.92);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0d13; --card: #11151d; --card-hi: #151a24; --border: #1d2430; --border-hi: #2c3546;
+    --text: #e8ecf3; --muted: #8a94a6; --faint: #5b6577; --accent: #5ea1ff; --green: #3fd68f;
+    --orange: #f0a33f; --pink: #ff6b9d; --red: #ff5c5c; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #ff7a4d;
+    --header-bg: rgba(10,13,19,.86); --inset: #0c0f16; --embed: #080b10;
+    --shim-a: #0b0e15; --shim-b: #121826; --scroll: #232c3b; --scroll-hi: #2c3546; --ghost: #2c3546;
+    --cnt-bg: rgba(255,255,255,.06); --shadow: rgba(0,0,0,.45); --overlay: rgba(6,8,12,.88);
+  }
+  :root {
+    --font: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --disp: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-color: var(--scroll) var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font);
+    -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(94,161,255,.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hi); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .ic { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--header-bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 13px 20px 12px; }
+  .hrow { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; max-width: 1440px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--fire1), var(--fire2));
+    box-shadow: 0 4px 16px rgba(255,92,80,.35); }
+  .mark .ic { width: 17px; height: 17px; color: #fff; }
+  h1 { font-family: var(--disp); font-size: 16.5px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; line-height: 1.15; }
+  h1 small { display: block; color: var(--faint); font-family: var(--font); font-weight: 400;
+    font-size: 10.5px; letter-spacing: 0; }
+
+  .search { position: relative; }
+  .search > .ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--faint); width: 13.5px; pointer-events: none; }
+  input#fSearch { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px 8px 32px; font-size: 13px; font-family: var(--font);
+    width: 200px; transition: border-color .18s, background .18s; }
+  input#fSearch:hover { border-color: var(--border-hi); }
+  input#fSearch:focus { border-color: var(--accent); outline: none; }
+  input#fSearch::placeholder { color: var(--faint); }
+
+  select, .btn { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s, color .18s;
+    display: inline-flex; align-items: center; gap: 6px; }
+  select:hover, .btn:hover { border-color: var(--border-hi); background: var(--card-hi); }
+  .btn:active { transform: scale(.97); }
+  .btn.on { border-color: var(--accent); color: var(--accent); background: rgba(94,161,255,.08); }
+
+  .tabs { display: flex; gap: 7px; flex-wrap: wrap; max-width: 1440px; margin: 12px auto 0; }
+  .trow { display: flex; align-items: flex-start; gap: 10px; max-width: 1440px; margin: 12px auto 0; }
+  .trow .tabs { flex: 1; margin: 0; }
+  .tab { display: inline-flex; align-items: center; gap: 7px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6.5px 14px;
+    font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, background .18s, color .18s, transform .18s; }
+  .tab:hover { border-color: var(--border-hi); color: var(--text); }
+  .tab .cnt { font-family: var(--disp); font-weight: 600; font-size: 11px;
+    background: var(--cnt-bg); padding: 1.5px 7.5px; border-radius: 99px;
+    font-variant-numeric: tabular-nums; }
+  .tab.on { color: var(--text);
+    background: linear-gradient(135deg, rgba(255,138,61,.15), rgba(255,77,109,.15));
+    border-color: rgba(255,120,90,.45); }
+  .tab.on .cnt { background: rgba(255,120,90,.25); }
+  body.dragging .tab.droppable { border-style: dashed; border-color: var(--accent); }
+  .tab.over { background: rgba(94,161,255,.22); color: var(--text); transform: scale(1.07); }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 1440px; margin: 9px auto 0; align-items: center; }
+  .chips .lbl { font-size: 12px; color: var(--faint); margin-right: 2px; }
+  .chip2 { display: inline-flex; align-items: center; gap: 5.5px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4.5px 12px;
+    font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, color .18s, background .18s;
+    font-variant-numeric: tabular-nums; }
+  .chip2 .ic { width: 12.5px; height: 12.5px; }
+  .chip2:hover { border-color: var(--border-hi); color: var(--text); }
+  .chip2.on { border-color: rgba(240,163,63,.6); color: var(--orange); background: rgba(240,163,63,.08); }
+
+  main { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px; }
+
+  .card { position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s;
+    animation: fadeUp .45s cubic-bezier(.2,.7,.3,1) both; }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-hi);
+    box-shadow: 0 12px 32px var(--shadow); }
+  .card.outlier::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--fire1), var(--fire2)); z-index: 2; }
+  .card[draggable] { cursor: grab; }
+  .card.lifting { opacity: .45; }
+  .card.saved { border-color: var(--green); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .embed { position: relative; width: 100%; aspect-ratio: 4/5; background: var(--embed); }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .embed .ph { position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(110deg, var(--shim-a) 8%, var(--shim-b) 18%, var(--shim-a) 33%);
+    background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+  .embed .ph .ic { width: 30px; height: 30px; color: var(--ghost); stroke-width: 1.6; }
+  @keyframes shimmer { to { background-position-x: -200%; } }
+
+  .meta { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .row1 { display: flex; align-items: center; gap: 7px; font-size: 13px; flex-wrap: wrap; }
+  .handle { color: var(--ghost); cursor: grab; display: inline-flex; }
+  .handle .ic { width: 13px; height: 13px; }
+  .who { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .who:hover { text-decoration: underline; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500;
+    padding: 2.5px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge .ic { width: 10.5px; height: 10.5px; }
+  .badge.bnew { color: var(--pink); border-color: rgba(255,107,157,.45); background: rgba(255,107,157,.07); }
+  .badge.bhorse { color: var(--orange); border-color: rgba(240,163,63,.45); background: rgba(240,163,63,.07); }
+  .badge.bbait { color: var(--accent); border-color: rgba(94,161,255,.4); background: rgba(94,161,255,.07); }
+  .date { margin-left: auto; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .nums { display: flex; gap: 6px; flex-wrap: wrap; }
+  .num { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+    font-size: 11px; color: var(--muted); }
+  .num .ic { width: 11.5px; height: 11.5px; }
+  .num b { font-family: var(--disp); color: var(--text); font-size: 12.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; }
+  .num.hot { border-color: rgba(255,122,77,.35); }
+  .num.hot .ic, .num.hot b { color: var(--hot); }
+  .num.x { border-color: rgba(240,163,63,.35); }
+  .num.x .ic, .num.x b { color: var(--orange); }
+  .num.er .ic, .num.er b { color: var(--green); }
+
+  .cap { color: var(--muted); font-size: 12.5px; line-height: 1.55; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .cap.open { -webkit-line-clamp: unset; }
+  .cap b { color: var(--text); font-weight: 600; }
+  .ai { border-left: 2px solid var(--orange); background: rgba(240,163,63,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); }
+  .ai b { color: var(--orange); font-weight: 600; }
+  .mine { border-left: 2px solid var(--green); background: rgba(63,214,143,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); cursor: pointer; display: -webkit-box; -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .mine.open { -webkit-line-clamp: unset; }
+  .mine b { color: var(--green); font-weight: 600; }
+
+  .srow { display: flex; align-items: center; gap: 7px; }
+  .srow label { font-size: 12px; color: var(--faint); }
+  .status { flex: 1; padding: 6px 9px; font-size: 12.5px; }
+  .status.s未处理 { color: var(--muted); }
+  .status.s拍摄中 { color: var(--orange); border-color: rgba(240,163,63,.5); }
+  .status.s已处理 { color: var(--green); border-color: rgba(63,214,143,.5); }
+  .status.s跳过 { color: var(--red); border-color: rgba(255,92,92,.5); }
+  .abtn { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    color: var(--muted); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 10px; font-size: 11.5px; font-family: var(--font); cursor: pointer;
+    text-decoration: none; transition: color .18s, border-color .18s, transform .1s; }
+  .abtn .ic { width: 12px; height: 12px; }
+  .abtn:hover { color: var(--accent); border-color: rgba(94,161,255,.5); }
+  .abtn:active { transform: scale(.95); }
+
+  .more { text-align: center; margin: 28px 0 44px; }
+  .more button { background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 30px; font-size: 14px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s; }
+  .more button:hover { border-color: var(--border-hi); background: var(--card-hi); }
+
+  .empty { color: var(--faint); text-align: center; padding: 70px 0; display: flex;
+    flex-direction: column; align-items: center; gap: 12px; font-size: 14px; }
+  .empty .ic { width: 34px; height: 34px; stroke-width: 1.5; color: var(--ghost); }
+
+  footer { color: var(--faint); font-size: 11px; text-align: center; padding: 22px; }
+
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--card-hi); border: 1px solid var(--border-hi); border-radius: 11px;
+    padding: 11px 20px; font-size: 13px; display: none; z-index: 99; opacity: 0;
+    box-shadow: 0 12px 32px var(--shadow); transition: opacity .2s, transform .2s; }
+  #toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .theme { display: inline-flex; gap: 2px; padding: 3px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; }
+  .theme button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px;
+    border: 0; border-radius: 7px; background: transparent; color: var(--faint); cursor: pointer;
+    transition: color .18s, background .18s; }
+  .theme button:hover { color: var(--text); }
+  .theme button[aria-pressed="true"] { background: var(--card-hi); color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--border-hi); }
+  .theme .ic { width: 15px; height: 15px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4Z"/><rect x="2" y="4" width="20" height="16" rx="3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+</svg>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-flame"/></svg></div>
+      <h1>Team-1<small id="updated"></small></h1>
+    </div>
+    <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+      <input id="fSearch" placeholder="搜文案 / hashtag / 账号"></div>
+    <select id="fTracker"><option value="">全部 Tracker</option></select>
+    <select id="fComp"><option value="">全部 Competitor</option></select>
+    <select id="fSort">
+      <option value="x">按 爆款倍数 (vs 自家平均)</option>
+      <option value="score">按 Viral Score</option>
+      <option value="er">按 Engagement Rate</option>
+      <option value="comments">按 Comments</option>
+      <option value="likes">按 Likes</option>
+      <option value="date">按 最新日期</option>
+    </select>
+    <button class="btn" id="fVideo"><svg class="ic"><use href="#i-video"/></svg>只看视频</button>
+
+    <a class="btn" href="team.html" target="_top" title="工作台"><svg class="ic"><use href="#i-users"/></svg>工作台</a>
+  </div>
+  <div class="trow"><div class="tabs" id="tabs"></div>
+    <div class="theme" role="group" aria-label="主题">
+      <button type="button" data-t="light" title="浅色" aria-label="浅色"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button type="button" data-t="dark" title="深色" aria-label="深色"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button type="button" data-t="system" title="跟随系统" aria-label="跟随系统"><svg class="ic"><use href="#i-monitor"/></svg></button>
+    </div>
+  </div>
+  <div class="chips" id="presets"></div>
+  <div class="chips" id="trends"></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><svg class="ic"><use href="#i-search"/></svg>没有符合条件的帖子</div>
+  <div class="more" id="moreWrap" style="display:none"><button id="moreBtn">载入更多</button></div>
+</main>
+<footer>数据来源 Supabase · 每周自动更新 · 状态更改即时同步全团队 · 视频由 Instagram 官方 embed 播放</footer>
+<div id="toast"></div>
+<script id="data" type="application/json">[{"id": "DfHbuQPEYP-", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "👋", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 1047477, "comments": 17472, "er": 18.08, "followers": 5889528, "date": "2026-10-30", "url": "https://www.instagram.com/p/DfHbuQPEYP-/", "video": false, "ratio": 0, "score": 18.68, "status": "未处理", "x": 1.1}, {"id": "DfXCBLojxe3", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "🕶️", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 1032952, "comments": 16085, "er": 17.81, "followers": 5889528, "date": "2026-11-05", "url": "https://www.instagram.com/p/DfXCBLojxe3/", "video": false, "ratio": 0, "score": 18.36, "status": "未处理", "x": 1.1}, {"id": "De_5hY6GfHw", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "🚗", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 1010342, "comments": 15012, "er": 17.41, "followers": 5889528, "date": "2026-10-27", "url": "https://www.instagram.com/p/De_5hY6GfHw/", "video": false, "ratio": 0, "score": 17.92, "status": "未处理", "x": 1.1}, {"id": "DemTNkFmUZx", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "🎥", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 1006021, "comments": 14077, "er": 17.32, "followers": 5889528, "date": "2026-10-17", "url": "https://www.instagram.com/p/DemTNkFmUZx/", "video": false, "ratio": 0, "score": 17.8, "status": "未处理", "x": 1.1}, {"id": "DfhejbTG4LC", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "GN🎩", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 952224, "comments": 11305, "er": 16.36, "followers": 5889528, "date": "2026-11-09", "url": "https://www.instagram.com/p/DfhejbTG4LC/", "video": false, "ratio": 0, "score": 16.74, "status": "未处理", "x": 1.0}, {"id": "DgJyEFrkhDK", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "📷", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 912994, "comments": 15127, "er": 15.76, "followers": 5889528, "date": "2026-11-25", "url": "https://www.instagram.com/p/DgJyEFrkhDK/", "video": false, "ratio": 0, "score": 16.27, "status": "未处理", "x": 1.0}, {"id": "DfbfLNEm70k", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "立冬快乐❄️", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 756403, "comments": 11483, "er": 13.04, "followers": 5889528, "date": "2026-11-07", "url": "https://www.instagram.com/p/DfbfLNEm70k/", "video": false, "ratio": 0, "score": 13.43, "status": "未处理", "x": 0.8}, {"id": "Dgkw8MFkvaz", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "爱你们～❤️❤️❤️", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 709729, "comments": 15163, "er": 12.31, "followers": 5889528, "date": "2026-12-05", "url": "https://www.instagram.com/p/Dgkw8MFkvaz/", "video": false, "ratio": 0, "score": 12.82, "status": "未处理", "x": 0.8}, {"id": "DgZrCDvEsob", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "✌🏻", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 674636, "comments": 10961, "er": 11.64, "followers": 5889528, "date": "2026-12-01", "url": "https://www.instagram.com/p/DgZrCDvEsob/", "video": false, "ratio": 0, "score": 12.01, "status": "未处理", "x": 0.7}, {"id": "DguGjX7EtFz", "tracker": "Team-1 竞对", "competitor": "zhanglinghe__1230", "caption": "Celebrated the Holiday Season with @bvlgari", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Carousel", "likes": 555027, "comments": 7601, "er": 9.55, "followers": 5889528, "date": "2026-12-09", "url": "https://www.instagram.com/p/DguGjX7EtFz/", "video": false, "ratio": 0, "score": 9.81, "status": "未处理", "x": 0.6}, {"id": "DewJrQlHXAY", "tracker": "Team-1 竞对", "competitor": "jacksonwang852g7", "caption": "MAGICMAN 2 world tour\nBeijing 2 nights\n\nThank you.\nHope you can take away something more than the show.\nMeant every word.\n\n#MAGICMAN2WORLDTOUR \n#WUKESONGARENA\n#MAGICMAN2\n#JACKSONWANG \n#王嘉爾", "transcript": "", "brk": "Hook类型: 成果展示/明星势能引爆\n结构: 现场高燃大片视觉暴击 → 巡演核心场次与致谢 → 情感共鸣与标签沉淀\n为什么火: 顶级顶流王嘉尔的超级IP背书，演唱会震撼视觉配合真诚走心的走心文案，引爆粉丝狂热认同与情感共鸣\n改编角度: 结合Team 1男装OOTD定位，直接复刻王嘉尔北京演唱会穿搭，拆解分析其舞台造型背后的Styling细节与平替驾驭法", "my": "谁说男生穿搭一定要复杂？\n很多人觉得，想要穿出高级感，衣柜里的衣服必须全部换掉，还得花大把钱买各种大牌，每天出门前都要纠结半天。\n其实完全不用。\n重点根本不是衣服有多少，而是你会不会利用基础款来做叠穿。\n今天分享 3 个普通男生也能轻松驾驭的搭配方法。\n第一步，先挑一件版型好的 Oversized Jacket，肩线一定要合适。\n上半身稍微宽松一点，整个人看起来就会很有精神，不会显得太呆板。\n这样搭下来，整体比例直接拉满。\n第二步，下半身换成 Straight Cut Pants 或者 Wide Leg Pants。\n裤子线条要干净利落，不要有太多乱七八糟的口袋。\n这样能修饰腿型，走起路来很有感觉。\n第三步，鞋子尽量选简单一点的 Clean Look 单品，或者一双百搭的 Sneakers。\n颜色不要超过三种，保持画面干净。\n只要掌握这几个小细节，出门随手一搭就是一套很自然的 Fit。\n以前我出门也是随便抓一件衣服就走，常常觉得怎么穿都少了一点感觉，不知道问题出在哪里。\n后来开始注意版型和材质，减少那些花里胡哨的单品，简单组合一下，整个人的状态就完全不一样了。\n如果你也喜欢这种日常 Clean Fit 的穿搭风格，想看更多单品搭配或者想找我合作，直接发私信联系我。\n这套可以吗？", "tags": "MAGICMAN2WORLDTOUR, WUKESONGARENA, MAGICMAN2, JACKSONWANG, 王嘉爾", "bait": false, "type": "Carousel", "likes": 859622, "comments": 7037, "er": 2.7, "followers": 32107310, "date": "2026-10-21", "url": "https://www.instagram.com/p/DewJrQlHXAY/", "video": false, "ratio": 0, "score": 2.74, "status": "未处理", "x": 1.6}, {"id": "DfCEdnYHQh_", "tracker": "Team-1 竞对", "competitor": "jacksonwang852g7", "caption": "Day 1&2 back home \nShanghai\n@mercedesbenzarenash \n\nAmazing time\nSurprised everyone spoke Shanghainese \n\nI was very happy to bring the show back to you all\nLove u and remember what i said\n\nThank you ❤️ \n\n#MAGICMAN2WORLDTOUR \n#mercedesbenzarena \n#MAGICMAN2\n#JACKSONWANG \n#王嘉爾", "transcript": "", "brk": "Hook类型: 明星日常/身份共鸣\n结构: 抵达上海 → 惊叹乡音 → 表达感恩与深情\n为什么火: 顶流王嘉尔的归家情绪与真诚互动天然自带强大粉丝号召力\n改编角度: 借王嘉尔上海演唱会热度，解析其同款City Boy穿搭，教普通男生如何穿出明星松弛感", "my": "今天挑战一下王嘉尔的 All Black Fit，看看普通男生能不能驾驭。\n\n很多人以为，明星同款一定要买很贵的大牌，或者整套穿得花里胡哨才好看。\n\n其实真的不用，重点反而是版型要干净，简单搭一下就很可以。\n\n第一招，Oversized Blazer 加上 Wide Leg Pants。\n上半身稍微宽一点，整体比例会比较自然，不会显得太呆板。\n这套其实很日常，走在路上完全没有压力。\n\n第二招，用 All Black 做基础叠穿。\n里面搭一件简单的 Tee，外面套一件短款 Jacket。\n这样层次感就出来了，而且对各种身材都很友好。\n\n第三招，加一点配饰来点缀。\n比如一顶简单的 Cap 或者银色项链。\n细节到位了，整个 Look 的质感马上就不一样。\n\n以前我买衣服只看单品好不好看，结果搭在一起经常翻车，完全找不到自己的 Style。\n\n后来换了这个搭配方法，不仅每天出门不用想太久，整体感觉也干净很多。\n\n这套你们觉得怎样？\n想要看哪位明星的同款，留言告诉我。", "tags": "MAGICMAN2WORLDTOUR, mercedesbenzarena, MAGICMAN2, JACKSONWANG, 王嘉爾", "bait": false, "type": "Carousel", "likes": 644412, "comments": 5922, "er": 2.03, "followers": 32107310, "date": "2026-10-28", "url": "https://www.instagram.com/p/DfCEdnYHQh_/", "video": false, "ratio": 0, "score": 2.06, "status": "未处理", "x": 1.2}, {"id": "Df90eQ5nSHm", "tracker": "Team-1 竞对", "competitor": "jacksonwang852g7", "caption": "2 wild nights\nHope u can also take my words away\nLove you\nI will be back ❤️\n感恩 也很爱你们\n希望你们能带走我说的话\n\n#MAGICMAN2WORLDTOUR\n#HANGZHOU\n#MAGICMAN2\n#JACKSONWANG\n#王嘉爾", "transcript": "", "brk": "Hook类型: 明星情感共鸣与告别悬念\n结构: 现场高燃大合照/视频 → 走心深情告白文案 → 粉丝情感共鸣回应\n为什么火: 顶级顶流王嘉尔的巡演现场高光记录，自带粉丝强认同与情感粘性\n改编角度: 结合王嘉尔等明星同款穿搭与巡演场景，主打普通男生也能穿出同款氛围的OOTD", "my": "谁说男生穿搭一定要复杂？\n很多人以为，想要穿出高级感，衣柜里必须塞满各种当季流行的贵价单品，还要花好几个小时去搭配。\n其实真的不用，重点往往在于版型和剪裁。\n今天分享 3 个平时穿搭最常用的小技巧，普通男生也能轻松驾驭。\n第一个技巧，善用 Oversized 剪裁。\n上半身稍微宽松一点，整个人看起来会比较随性，不会太拘谨。\n衣服版型挑对了，哪怕只是一件普通的黑色 Blazer，视觉效果就很到位。\n第二个技巧，全身颜色不要超过三种。\n黑白灰或者 All Black Look 永远不会出错。\n这样搭配不仅省时间，还能直接提升整体的质感，简单但很有感觉。\n第三个技巧，注意裤子的线条。\n多尝试 Straight Cut 或者 Wide Leg Pants。\n直筒和阔腿裤对各种身形都很友好，轻松就能拉长整体比例。\n以前我也总觉得，穿搭一定要跟着各种大牌和复杂趋势走，结果衣柜一堆衣服，出门还是不知道穿什么。\n后来试着把重点放在基础款和版型上，减少那些多余的叠穿，反而每天出门更轻松，也更有自己的 Style。\n最近正好在筹备新的一期穿搭内容，你们平时出门比较喜欢 All Black 还是叠穿风格？\n留言告诉我，下一期带你们看具体怎么搭。", "tags": "MAGICMAN2WORLDTOUR, HANGZHOU, MAGICMAN2, JACKSONWANG, 王嘉爾", "bait": false, "type": "Carousel", "likes": 608910, "comments": 9241, "er": 1.93, "followers": 32107310, "date": "2026-11-20", "url": "https://www.instagram.com/p/Df90eQ5nSHm/", "video": false, "ratio": 0, "score": 1.98, "status": "未处理", "x": 1.1}, {"id": "DgiLx2SHa_k", "tracker": "Team-1 竞对", "competitor": "jacksonwang852g7", "caption": "2 nights in Chongqing\nThe energy was another level\nI love you ❤️ guai guai \nPlease also take away my message\nI meant it\n\n#MAGICMAN2WORLDTOUR \n#CHONGQING\n#MAGICMAN2\n#JACKSONWANG \n#王嘉爾", "transcript": "", "brk": "Hook类型: 明星身份共鸣与情感链接\n结构: 旅程Vlog片段 → 现场高能高潮 → 宠粉表白与互动\n为什么火: 顶级明星的真实巡演幕后与高情绪价值互动触发粉丝强烈的归属感\n改编角度: 结合Team 1的明星同款造型，用“王嘉尔重庆同款OOTD”切入，复刻巡演氛围日常化穿搭", "my": "今天挑战一下王嘉尔的 All Black Fit，看看普通男生能不能驾驭。\n\n很多人觉得，明星同款穿搭都很挑人，一定要买很贵的 Designer Brand 才能穿出那个感觉。\n\n其实不是，重点不是牌子，而是版型和 Layering。\n\n第一步，选一件宽松一点的 Oversized Blazer。上半身稍微宽一点，整体比例看起来才会比较有线条感。\n\n第二步，裤子直接搭一条 Wide Leg Pants。宽裤不仅好驾驭，还能修饰身形，走起路来很有动感。\n\n第三步，鞋子搭一双干净的 Sneakers 就可以了。全身黑的搭配，简单但细节不能少。\n\n以前出门随便穿一件 T-shirt 就好，常常觉得穿搭很麻烦，又不知道怎么搭才好看。\n\n现在学会这种 Clean Look 的搭配，每次出门朋友都说这套很有感觉。\n\n这套你们给几分？想看哪位明星的同款，留言告诉我。", "tags": "MAGICMAN2WORLDTOUR, CHONGQING, MAGICMAN2, JACKSONWANG, 王嘉爾", "bait": false, "type": "Carousel", "likes": 542127, "comments": 7852, "er": 1.71, "followers": 32107310, "date": "2026-12-04", "url": "https://www.instagram.com/p/DgiLx2SHa_k/", "video": false, "ratio": 0, "score": 1.76, "status": "未处理", "x": 1.0}, {"id": "DdiY9jLRHX3", "tracker": "Team-1 竞对", "competitor": "jacksonwang852g7", "caption": "“Thank You” Out Now🚨\n.\nWe live in a world that is already unpredictable enough.\nAlready chaotic enough.\n\nTo me,\nthe entertainment industry is supposed to serve people & bring joy to people.\nI believe it’s a space where people can express all kinds of emotions.\n\nWhether it becomes inspiration,\nor a deep connection that touches someone’s soul,\nor it becomes gossip, negativity, even hatred that somehow serves as a stress release\n\nit’s just the nature of this business.\n\nEntertainment becomes an emotional space where people can let things out.\nThings they might just keep inside.\n\nIt’s just facts.\n\nAnd as an artist,\nregardless of whether what comes back is good or bad,\nI feel blessed that I get to serve and be a part of it.\n\nAs long as you gain something from it.\n\nFor me,\nif you really think about it,\nI am a product.\nAnd I’m also my own product manager.\nThat’s also why I don’t let anyone dictate my output,\nbecause my vision is too clear.\n\nAlso,\nI don’t need a middle person or a filter standi", "transcript": "Here we go! Ready? Action! I am Jackson In this chaotic world Thank you For letting me be a wild child This is for my fans", "brk": "Hook类型: 身份共鸣\n结构: 明星开场白 → 剖析娱乐本质 → 阐述独立创作理念\n为什么火: 顶级明星真诚剖析行业本质，打破粉丝与偶像的传统隔阂\n改编角度: 借王嘉尔“我是自己的产品经理”理念，切入普通男生如何通过穿搭掌控个人风格，不盲从潮流", "my": "谁说男生穿搭一定要复杂？\n很多人以为，想要穿得好看，\n衣柜里就要塞满各种大牌，\n或者每天花两小时研究搭配。\n其实完全不用。\n真正好看的 Look，\n往往靠的是版型和细节。\n今天分享 3 个平时经常用的搭配方法，\n普通男生也能轻松驾驭。\n第一招，尝试 Oversized Jacket 加上 Straight Cut Pants。\n上半身宽松一点，\n整体比例会更好看，\n出门随便套一件就很显瘦。\n第二招，善用 All Black Style。\n全身黑色简单但很有感觉，\n重点是材质要有一点层次，\n看起来才不会太沉闷。\n第三招，利用配饰点缀。\n不用买太贵的单品，\n一顶帽子或者一副墨镜，\n就能让简单的 Fit 瞬间有精神。\n以前我也总觉得衣服要多买新的，\n每天出门都在纠结穿什么，\n常常随便抓一件就出门，\n结果整套看起来很不协调。\n现在懂了这些搭配逻辑，\n衣柜里那几件基础款就能搭出很多不同风格，\n每天出门省了很多时间。\n想看这套搭配的具体单品，\n可以直接发信息来问。\n想看哪位明星的同款？", "tags": "ThankYou, JacksonWang, ShotoniPhone18Pro, applemusic, 王嘉爾", "bait": false, "type": "Video", "likes": 532296, "comments": 8453, "er": 1.68, "followers": 32107310, "date": "2026-09-21", "url": "https://www.instagram.com/p/DdiY9jLRHX3/", "video": true, "ratio": 0, "score": 1.74, "status": "未处理", "x": 1.0}, {"id": "DeasoglOLFR", "tracker": "Team-1 竞对", "competitor": "jacksonwang852g7", "caption": "A new icon arrives.\nMercedes-Maybach welcomes @jacksonwang852g7 as Global Brand Ambassador.\nEntering a realm where vision ventures beyond the imaginable.\nWelcome to Beyond. #JACKSONWANG #MercedesMaybach", "transcript": "Welcome to BEYOND. Mercedes Maybach.", "brk": "Hook类型: 明星身份共鸣与奢华视觉暴击\n结构: 官宣文案引出 → 顶级大牌背书 → 极致氛围展示\n为什么火: 顶流明星王嘉尔与顶级奢华品牌梅赛德斯-迈巴赫官宣的化学反应，自带高关注度与粉丝狂热。\n改编角度: 结合普通男生穿搭，用明星同款或平替单品打造高级感，切入街头潮流与轻奢联名合作。", "my": "今天走一个 All Black Look 🖤\n很多人以为，穿出高级感一定要买很贵的大牌。\n其实完全不是，重点在版型和叠穿。\n今天分享 3 个让普通衣服看起来很有质感的穿搭技巧。\n第一，选对 Oversized Jacket。\n上半身宽松一点，肩线拉宽，整体比例才会好看。\n第二，搭一条 Straight Cut Pants。\n顺直的线条可以修饰腿型，看起来比较利落。\n第三，鞋子选干净的白鞋。\n黑白搭配很简单，但不容易出错。\n之前我买衣服只看便宜，结果版型很塌，穿出门没什么精神。\n后来学会看肩线和长度，整个人的比例和气场就不一样了。\n想看这套的单品细节吗？\n私信我，发你这套的搭配清单。", "tags": "JACKSONWANG, MercedesMaybach", "bait": false, "type": "Video", "likes": 439412, "comments": 11818, "er": 1.41, "followers": 32107310, "date": "2026-10-13", "url": "https://www.instagram.com/p/DeasoglOLFR/", "video": true, "ratio": 0, "score": 1.48, "status": "未处理", "x": 0.9}, {"id": "DfmBbNEnTs5", "tracker": "Team-1 竞对", "competitor": "jacksonwang852g7", "caption": "Nanjing 2 nights❤️\nSuper blessed\nHope you all had fun cuz i had so much fun i lost my voice… still recovering🫨\nRemember what i told you guys \n感恩有你们\n希望你们看的开心 也对自己好一点\n今天不知道明天事 💋\n.\n#MAGICMAN2WORLDTOUR \n#nanjing \n#MAGICMAN2\n#JACKSONWANG \n#王嘉爾\n\nBack stage me 🫨\n\nliving & embracing the moment\n\nNanjing kings and queens ❤️\n\nRehearsal\n\nMy room\n\nBack stage me\n\nAlmost at the end of the show 💋\n\nNot for me : visuals 💋\n\nRetouch back stage\n\n💋\n\nMercedes MAYBACH BOOOOOK 🥹\n\nFor my love ones 💋\n\nPre show workout 🙂\n\nLove\n\nLove\n\nFinally food after show 😢\n\nFirst time trying, this crazy 🫪\n\nBefore Sophie Ricky\n\nLiving and embracing the moment\nCuz we never know what happens tmr", "transcript": "", "brk": "Hook类型: 明星日常/身份共鸣\n结构: 巡演Vlog日常 → 幕后真实状态 → 粉丝互动金句\n为什么火: 顶级明星高反差的后台真实生活流，满足粉丝窥探欲与情绪价值\n改编角度: 融入Team 1视角，用普通男生视角复刻王嘉尔南京巡演同款Styling与后台一日生活流", "my": "谁说男生穿搭一定要复杂？\n\n很多人觉得，要穿出感觉，衣柜里的衣服一定要全部换掉。\n\n其实真的不用，重点根本不在买多少新单品。\n\n最近很喜欢这种 Clean Look，其实只要抓对几个细节就很可以。\n\n第一招，Oversized Jacket 叠穿。\n上半身宽松一点，整体比例会更好看。\n平常一件西装外套搭出高级感。\n简单但很有感觉。\n\n第二招，Wide Leg Pants。\n裤子选直筒或者宽松一点的版型。\n走起路来比较有气场。\n整套造型瞬间就不一样了。\n\n第三招，善用配饰。\n帽子或者包包小细节不能少。\n把单品融入日常穿搭。\n看起来自然又有自己的 Style。\n\n以前总觉得自己穿不出这种质感，每天出门前都在衣柜前面烦恼很久。\n后来学会做减法，衣服选对版型，Less is more 真的没有错。\n\n想看哪位明星的同款？\n在下面留言告诉我。", "tags": "MAGICMAN2WORLDTOUR, nanjing, MAGICMAN2, JACKSONWANG, 王嘉爾", "bait": false, "type": "Carousel", "likes": 443319, "comments": 6221, "er": 1.4, "followers": 32107310, "date": "2026-11-11", "url": "https://www.instagram.com/p/DfmBbNEnTs5/", "video": false, "ratio": 0, "score": 1.44, "status": "未处理", "x": 0.8}, {"id": "DfY89FIHUr3", "tracker": "Team-1 竞对", "competitor": "jacksonwang852g7", "caption": "4 regions\nThank you\nBlessed to be a part of this❤️\n\nGQ SINGAPORE 2026 October Issue Cover\nGQ THAILAND 2026 November Issue Cover\nGQ HYPE AUSTRALIA November Cover \nVOGUE HONG KONG Digital Cover \n.\n@gqsingapore \n@gqthailand \n@gqaustralia \n@voguehongkong \n.\nSo grateful to be able to do this 4 regions all at once,\nhope you like it \nWouldn’t have done it without your support\nAnd i miss you all 💋\nThanks again \n.\n#GQSingapore\n#GQThailand\n#GQAustralia\n#VogueHongKong\n#JACKSONWANG", "transcript": "", "brk": "Hook类型: 成果展示\n结构: 封面多地区杂志大片展示 → 表达感谢与感恩 → 粉丝支持致敬\n为什么火: 顶流明星王嘉尔一月解锁四本国际大刊封面，视觉冲击力与稀缺成就极强。\n改编角度: 融入Team 1风格，复刻王嘉尔等顶流的高级感杂志Styling，推出\"普通男生如何穿出国际封面大片质感\"。", "my": "今天挑战一下王嘉尔的 All Black Outfit，看看普通男生能不能驾驭。\n\n很多人以为，穿全黑出门一定要买很贵的大牌，或者全身都是 Designer Brand 才有高级感。\n\n其实完全不用。\n\n今天这套怎样？重点其实很简单，就在版型和细节。\n\n第一个，选一件 Oversized Jacket。上半身宽松一点，整体比例会更好看，而且随便一套就很显瘦。\n\n第二个，搭配 Straight Cut Pants。直筒裤的线条很顺，可以修饰腿型，走起路来比较有气场。\n\n第三个，加上一点简单的 Layering。里面搭一件白 Tee 做内搭，露出一点边，整套 Look 就不会太沉闷。\n\n这套其实很简单，重点是版型和配饰。\n\n以前总觉得要买很复杂的单品才好看，卡在不知道怎么搭配。\n\n学会这样搭之后，随便出门拍 OOTD 都有那个感觉。\n\n你们比较喜欢 Look 1 还是 Look 2？", "tags": "GQSingapore, GQThailand, GQAustralia, VogueHongKong, JACKSONWANG", "bait": false, "type": "Carousel", "likes": 399609, "comments": 6591, "er": 1.27, "followers": 32107310, "date": "2026-11-06", "url": "https://www.instagram.com/p/DfY89FIHUr3/", "video": false, "ratio": 0, "score": 1.31, "status": "未处理", "x": 0.8}, {"id": "DfG6TEIHdqz", "tracker": "Team-1 竞对", "competitor": "jacksonwang852g7", "caption": "7 covers\n7 regions \nThank you 🙏😢\nLofficiel has been more than a partner,\nAlways been supportive and caring\nIm blessed and honored to be in multiple projects\nThank you again\nThis is also for my fans,\nthank you for giving me this opportunity ❤️😢\n.\n@lofficielhommeshk @lofficielhommes.ph @lofficielaustralia_ @lofficielhommesasia @lofficieltw @lofficielhommes.usa @lofficiel_canada \n.\n#LOFFICIELcover \n#LOFFICIELhommesCover\n#JACKSONWANG \n#王嘉爾 \n#잭슨", "transcript": "", "brk": "Hook类型: 成果展示\n结构: 晒出7个地区封面成果 → 表达对杂志方与粉丝的感谢\n为什么火: 顶流明星王嘉尔登顶7国封面引发粉丝情感共鸣与大规模转发\n改编角度: 借势王嘉尔同款多国封面热度，拆解其高级感穿搭技巧，切入普通男生也能驾驭的明星同款造型", "my": "谁说男生穿搭一定要复杂？\n很多人觉得，要穿出高级感，\n必须花很多钱买大牌，\n或者每天花两小时研究搭配。\n其实不是这样的。\n重点不是衣服有多贵，\n而是你懂不懂怎么用简单单品搭出感觉。\n今天分享 3 个平时穿搭很好用的方法。\n第一个，Oversized Jacket 加上 Straight Cut Pants。\n上半身稍微宽松一点，\n整个人比例会更自然，\n而且走起路来比较有气场。\n第二个，身上颜色不要超过三种。\n尽量选 Black、White、Grey 这种安全色，\n简单，但细节不能少，\n整体看起来就很 Clean。\n第三个，加一点点配饰。\n比如一顶帽子或者一个简单的 Bag，\n整个 Fit 的完成度马上就不一样了。\n以前我也是乱买一通，\n衣柜塞满了却还是觉得没衣服穿，\n而且常常一套衣服出门很不自在。\n后来学会做减法，\n只挑版型好的基础款来搭，\n不仅出门快很多，\n还经常被朋友问这套是在哪里买的。\n想看这套的详细单品清单，\n可以直接私信我，\n或者到主页看更多 OOTD 搭配。\n今天这套怎样？", "tags": "LOFFICIELcover, LOFFICIELhommesCover, JACKSONWANG, 王嘉爾, 잭슨", "bait": false, "type": "Carousel", "likes": 276996, "comments": 5400, "er": 0.88, "followers": 32107310, "date": "2026-10-30", "url": "https://www.instagram.com/p/DfG6TEIHdqz/", "video": false, "ratio": 0, "score": 0.91, "status": "未处理", "x": 0.5}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SUPA = 'https://mxicesfdacrkrmgaxflk.supabase.co';
+const ANON = 'sb_publishable_RnNnvpCvEMjYyTeVN0vgAw_SA-izu68';
+const STATUSES = ["未处理", "拍摄中", "已处理", "跳过"];
+document.getElementById('updated').textContent = '更新于 2026-12-11 08:46 (GMT+8)';
+const PAGE = 48;
+let shown = PAGE;
+let videoOnly = false;
+let curTab = '全部';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const getKey = () => ANON;  // anon key is baked in — safe, can only change status
+const I = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const byRec = {}; DATA.forEach(d => byRec[d.id] = d);
+const TRENDS = [];
+DATA.forEach(d => {
+  d.days = d.date ? Math.max(0, Math.floor((Date.now() - new Date(d.date + 'T00:00:00')) / 864e5)) : null;
+  d.horse = d.followers > 0 && d.followers < 50000 && ((d.x || 0) >= 2 || d.score >= 10);
+});
+const PRESETS = [
+  { k: 'px', icon: 'trend', label: '真爆款 ×2+', f: d => (d.x || 0) >= 2 },
+  { k: 'pn', icon: 'star', label: '近7天', f: d => d.days !== null && d.days <= 7 },
+  { k: 'ph', icon: 'zap', label: '黑马', f: d => d.horse },
+  { k: 'pb', icon: 'magnet', label: '引流帖', f: d => d.bait },
+];
+const presetOn = {};
+
+function toast(msg, ok) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  t.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// filters
+const comps = [...new Set(DATA.map(d => d.competitor))].sort();
+comps.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = '@'+c; $('fComp').appendChild(o); });
+[...new Set(DATA.map(d => d.tracker))].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('fTracker').appendChild(o); });
+
+function matchQ(d) {
+  const q = ($('fSearch').value || '').trim().toLowerCase();
+  return !q || (d.caption + ' ' + (d.tags || '') + ' ' + (d.transcript || '') + ' ' + (d.brk || '') + ' ' + d.competitor).toLowerCase().includes(q);
+}
+
+function basePool() {
+  const t = $('fTracker').value, c = $('fComp').value;
+  return DATA.filter(d => (!t || d.tracker === t) && (!c || d.competitor === c) && (!videoOnly || d.video)
+    && matchQ(d) && PRESETS.every(p => !presetOn[p.k] || p.f(d)));
+}
+
+function filtered() {
+  const s = $('fSort').value;
+  let arr = basePool().filter(d => curTab === '全部' || d.status === curTab);
+  const key = { score:'score', er:'er', comments:'comments', likes:'likes', x:'x' }[s];
+  if (s === 'date') arr.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  else arr.sort((a,b) => (b[key]||0) - (a[key]||0));
+  return arr;
+}
+
+let dragRec = null;
+
+function renderTabs() {
+  const pool = basePool();
+  const counts = { '全部': pool.length };
+  STATUSES.forEach(s => counts[s] = pool.filter(d => d.status === s).length);
+  $('tabs').innerHTML = '';
+  ['全部', ...STATUSES].forEach(name => {
+    const el = document.createElement('div');
+    el.className = 'tab' + (curTab === name ? ' on' : '') + (name !== '全部' ? ' droppable' : '');
+    el.innerHTML = esc(name) + ' <span class="cnt">' + counts[name] + '</span>';
+    el.onclick = () => { curTab = name; shown = PAGE; render(); };
+    if (name !== '全部') {
+      el.ondragover = e => { if (dragRec) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => {
+        e.preventDefault(); el.classList.remove('over');
+        const d = byRec[dragRec]; dragRec = null;
+        if (d && d.status !== name) setStatus(d, name);
+      };
+    }
+    $('tabs').appendChild(el);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, pid = el.dataset.pid;
+      if (!el.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
+        f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
+        el.appendChild(f);
+      }
+      io.unobserve(el);
+    }
+  });
+}, { rootMargin: '400px' });
+
+async function setStatus(d, val) {
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?post_id=eq.' + encodeURIComponent(d.id), {
+      method: 'PATCH',
+      headers: { 'apikey': ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status: val })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    d.status = val;
+    cacheStatus(d.id, val);
+    toast('✓ @' + d.competitor + ' 已移到「' + val + '」', true);
+  } catch (e) {
+    toast('更新失败: ' + e.message + (String(e.message).includes('401') || String(e.message).includes('403') ? ' — 密钥无效?' : ''), false);
+  }
+  render();
+}
+
+function card(d, idx) {
+  const el = document.createElement('div');
+  el.className = 'card' + ((d.x || 0) >= 2 ? ' outlier' : '');
+  el.style.animationDelay = Math.min(idx % PAGE, 14) * 30 + 'ms';
+  el.draggable = true;
+  el.ondragstart = e => {
+    dragRec = d.id;
+    e.dataTransfer.effectAllowed = 'move';
+    el.classList.add('lifting');
+    document.body.classList.add('dragging');
+  };
+  el.ondragend = () => {
+    el.classList.remove('lifting');
+    document.body.classList.remove('dragging');
+    dragRec = null;
+  };
+  const typeIcon = d.video ? 'video' : (d.type === 'Carousel' ? 'layers' : 'image');
+  const days = d.days, horse = d.horse;
+  const ago = days === null ? '' : (days === 0 ? '今天' : days + '天前');
+  const lines = (d.caption || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const hook = lines[0] || '';
+  const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
+  el.innerHTML = `
+    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="meta">
+      <div class="row1">
+        <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
+        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <span class="badge">${d.type || '-'}</span>
+        ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
+        ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
+        ${d.bait ? '<span class="badge bbait" title="「留言XX」引流打法 — 评论被引流放大,漏斗设计值得学">' + I('magnet') + '引流</span>' : ''}
+        <span class="date" title="${d.date || ''}">${ago}</span>
+      </div>
+      <div class="nums">
+        <span class="num hot" title="Viral Score">${I('flame')}<b>${d.score}</b></span>
+        ${(d.x || 0) >= 2 ? '<span class="num x" title="是自家平均热度的多少倍">' + I('trend') + '<b>×' + d.x + '</b></span>' : ''}
+        <span class="num er" title="Engagement Rate">${I('pct')}<b>${d.er}%</b></span>
+        <span class="num" title="Likes">${I('heart')}<b>${d.likes > 0 ? fmt(d.likes) : '隐藏'}</b></span>
+        <span class="num" title="Comments">${I('msg')}<b>${fmt(d.comments)}</b></span>
+        <span class="num" title="Followers">${I('users')}<b>${fmt(d.followers)}</b></span>
+      </div>
+      <div class="cap" onclick="this.classList.toggle('open')"></div>
+      ${d.brk ? '<div class="ai" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      ${d.my ? '<div class="mine" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      <div class="srow"><label>状态</label><select class="status btn s${d.status}"></select>
+        <button class="abtn copy" title="复制完整文案">${I('copy')}文案</button>
+        ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
+        ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
+        <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
+        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+    </div>`;
+  const capEl = el.querySelector('.cap');
+  const restTxt = lines.slice(1).join('\n');
+  capEl.innerHTML = hook ? '<b>' + esc(hook) + '</b>' + (restTxt ? '<br>' + esc(restTxt).replace(/\n/g, '<br>') : '') : '';
+  const aiEl = el.querySelector('.ai');
+  if (aiEl) aiEl.innerHTML = '<b>💡 AI 拆解</b><br>' + esc(d.brk).split(String.fromCharCode(10)).join('<br>');
+  const myEl = el.querySelector('.mine');
+  if (myEl) myEl.innerHTML = '<b>🎬 我的版本(可直接拍)</b><br>' + esc(d.my).split(String.fromCharCode(10)).join('<br>');
+  const sel = el.querySelector('.status');
+  STATUSES.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  sel.value = d.status;
+  sel.onchange = () => setStatus(d, sel.value);
+  el.querySelector('.copy').onclick = () =>
+    navigator.clipboard.writeText(d.caption || '').then(() => toast('✓ 文案已复制', true));
+  const micBtn = el.querySelector('.mic');
+  if (micBtn) micBtn.onclick = () =>
+    navigator.clipboard.writeText(tr).then(() => toast('✓ 口播稿已复制', true));
+  const mineBtn = el.querySelector('.minec');
+  if (mineBtn) mineBtn.onclick = () =>
+    navigator.clipboard.writeText(d.my).then(() => toast('✓ 我的改写稿已复制', true));
+  el.querySelector('.brief').onclick = () => {
+    const NL = String.fromCharCode(10);
+    const parts = ['🎬 爆款参考 @' + d.competitor + ((d.x || 0) >= 2 ? '(自家平均 ×' + d.x + ')' : ''),
+      '📊 🔥' + d.score + ' | ER ' + d.er + '% | ❤️ ' + (d.likes > 0 ? fmt(d.likes) : '隐藏') +
+      ' | 💬 ' + fmt(d.comments) + ' | 👥 ' + fmt(d.followers) + (ago ? ' | ' + ago : ''),
+      '🔗 ' + d.url, '✍️ Hook: ' + hook];
+    if (d.brk) parts.push('——— AI 拆解 ———', d.brk);
+    if (d.my) parts.push('——— 我的版本(可直接拍)———', d.my);
+    if (tr) parts.push('——— 竞对原口播稿 ———', tr);
+    parts.push('——— 完整文案 ———', d.caption || '');
+    navigator.clipboard.writeText(parts.join(NL)).then(() => toast('✓ Brief 已复制,可直接发给拍摄/剪辑', true));
+  };
+  io.observe(el.querySelector('.embed'));
+  return el;
+}
+
+function render() {
+  renderTabs();
+  const arr = filtered();
+  const grid = $('grid'); grid.innerHTML = '';
+  arr.slice(0, shown).forEach((d, i) => grid.appendChild(card(d, i)));
+  $('empty').style.display = arr.length ? 'none' : '';
+  $('moreWrap').style.display = arr.length > shown ? '' : 'none';
+}
+
+
+function applyStatusCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    Object.keys(c).forEach(rid => { const d = byRec[rid]; if (d) d.status = c[rid]; });
+  } catch (e) {}
+}
+
+function cacheStatus(rid, val) {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    c[rid] = val; localStorage.setItem('st_cache', JSON.stringify(c));
+  } catch (e) {}
+}
+
+// live status refresh (so weekly-baked page shows current statuses)
+async function refreshStatuses() {
+  applyStatusCache(); render();  // last-known statuses first
+  if (Date.now() - (+localStorage.getItem('st_ts') || 0) < 600000) return;  // 10-min throttle
+  localStorage.setItem('st_ts', String(Date.now()));
+  const fresh = {};
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?select=post_id,status', { headers: { 'apikey': ANON } });
+    if (!r.ok) return;
+    (await r.json()).forEach(row => {
+      const d = byRec[row.post_id];
+      if (d) d.status = row.status || '未处理';
+      if (row.status && row.status !== '未处理') fresh[row.post_id] = row.status;
+    });
+    localStorage.setItem('st_cache', JSON.stringify(fresh));
+    render();
+  } catch (e) {}
+}
+
+['fTracker','fComp','fSort'].forEach(id => $(id).onchange = () => { shown = PAGE; render(); });
+$('fSearch').oninput = () => { shown = PAGE; render(); };
+$('fVideo').onclick = () => { videoOnly = !videoOnly; $('fVideo').classList.toggle('on', videoOnly); shown = PAGE; render(); };
+$('moreBtn').onclick = () => { shown += PAGE; render(); };
+
+// preset quick filters
+$('presets').innerHTML = '<span class="lbl">快筛</span>';
+PRESETS.forEach(p => {
+  const c = document.createElement('span'); c.className = 'chip2';
+  c.innerHTML = I(p.icon) + esc(p.label);
+  c.onclick = () => { presetOn[p.k] = !presetOn[p.k]; c.classList.toggle('on', presetOn[p.k]); shown = PAGE; render(); };
+  $('presets').appendChild(c);
+});
+
+// trending hashtags among outlier posts
+if (TRENDS.length) {
+  $('trends').innerHTML = '<span class="lbl">爆款热词</span>';
+  TRENDS.forEach(([tag, n]) => {
+    const c = document.createElement('span'); c.className = 'chip2';
+    c.textContent = '#' + tag + ' ' + n;
+    c.onclick = () => { $('fSearch').value = $('fSearch').value === tag ? '' : tag; shown = PAGE; render(); };
+    $('trends').appendChild(c);
+  });
+} else { $('trends').style.display = 'none'; }
+
+render();
+refreshStatuses();
+</script>
+<script>
+(function () {
+  var bs = document.querySelectorAll('.theme button');
+  function mark() { bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === vrTheme.get())); }); }
+  bs.forEach(function (b) { b.addEventListener('click', function () { vrTheme.set(b.getAttribute('data-t')); }); });
+  document.addEventListener('themechange', mark);
+  mark();
+})();
+</script>
+</body>
+</html>
